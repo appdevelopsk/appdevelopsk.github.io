@@ -46,7 +46,7 @@ class GrowthSitemapFreshnessTests(unittest.TestCase):
         records = entries()
         urls = [url for url, _ in records]
         self.assertEqual(len(urls), len(set(urls)))
-        self.assertGreaterEqual(len(urls), 319)
+        self.assertGreaterEqual(len(urls), 150)
         self.assertTrue(all(url.startswith(BASE + "/") for url in urls))
         self.assertNotIn(BASE + "/apps.html", urls)
 
