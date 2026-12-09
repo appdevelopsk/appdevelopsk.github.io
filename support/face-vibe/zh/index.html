@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FaceVibe: 面相心情解读 | SK APPS</title>
+<meta name="description" content="面相性格测试：扫描你的自拍照，几秒内解读你的性格特质与当下心情"/>
+<link rel="canonical" href="https://appdevelopsk.com/support/face-vibe/zh/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="SK APPS"/>
+<meta property="og:title" content="FaceVibe: 面相心情解读"/>
+<meta property="og:description" content="面相性格测试：扫描你的自拍照，几秒内解读你的性格特质与当下心情"/>
+<meta property="og:url" content="https://appdevelopsk.com/support/face-vibe/zh/"/>
+<meta property="og:image" content="https://appdevelopsk.com/icons/apps/face-vibe.png"/>
+<meta name="twitter:card" content="summary"/>
+<link rel="icon" type="image/png" href="/favicon.png"/>
+<style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--c1:#3498db;--c2:#2980b9;--bg:#0a0a1a;--bg2:#111128;--card:#1a1a35;--t1:#e8eaf0;--t2:#9498b0;--accent:#6c7bff}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t1);line-height:1.6}
+    nav{position:sticky;top:0;z-index:100;background:rgba(10,10,26,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(108,123,255,.1);padding:0 24px}
+    .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+    .nav-logo{font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,#6c7bff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .hero{background:linear-gradient(135deg,var(--c1),var(--c2));text-align:center;padding:56px 24px 48px;position:relative;overflow:hidden}
+    .hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,var(--bg))}
+    .hero-emoji{font-size:3.5rem;margin-bottom:16px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
+    .hero h1{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;margin-bottom:8px}
+    .hero p{font-size:1rem;opacity:.9;max-width:500px;margin:0 auto}
+    .container{max-width:700px;margin:0 auto;padding:32px 20px 60px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:28px;margin-bottom:20px;transition:border-color .3s}
+    .card:hover{border-color:rgba(108,123,255,.15)}
+    .card h2{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--c1)}
+    .card p{color:var(--t2);font-size:.93rem;line-height:1.8}
+    .card ul{padding-left:0;list-style:none}
+    .card li{color:var(--t2);font-size:.93rem;line-height:1.8;margin-bottom:10px;padding-left:20px;position:relative}
+    .card li::before{content:"\2192";color:var(--c1);position:absolute;left:0;font-weight:600}
+    .card li strong{color:var(--t1)}
+    .contact-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;font-size:.93rem;transition:all .2s}
+    .contact-btn:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+    footer{border-top:1px solid rgba(255,255,255,.05);text-align:center;padding:32px 20px}
+    footer a{color:#6c7bff;text-decoration:none;font-size:.88rem;font-weight:500}
+    footer a:hover{color:#a29bfe}
+    .footer-links{display:flex;gap:20px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+    .footer-copy{color:var(--t2);font-size:.75rem;opacity:.5}
+  </style>
+<!--i18n-alt-->
+<link rel="alternate" hreflang="en" href="https://appdevelopsk.com/support/face-vibe/"/>
+<link rel="alternate" hreflang="ja" href="https://appdevelopsk.com/support/face-vibe/ja/"/>
+<link rel="alternate" hreflang="zh" href="https://appdevelopsk.com/support/face-vibe/zh/"/>
+<link rel="alternate" hreflang="zh-TW" href="https://appdevelopsk.com/support/face-vibe/zh-TW/"/>
+<link rel="alternate" hreflang="ko" href="https://appdevelopsk.com/support/face-vibe/ko/"/>
+<link rel="alternate" hreflang="es" href="https://appdevelopsk.com/support/face-vibe/es/"/>
+<link rel="alternate" hreflang="pt" href="https://appdevelopsk.com/support/face-vibe/pt/"/>
+<link rel="alternate" hreflang="fr" href="https://appdevelopsk.com/support/face-vibe/fr/"/>
+<link rel="alternate" hreflang="de" href="https://appdevelopsk.com/support/face-vibe/de/"/>
+<link rel="alternate" hreflang="it" href="https://appdevelopsk.com/support/face-vibe/it/"/>
+<link rel="alternate" hreflang="ru" href="https://appdevelopsk.com/support/face-vibe/ru/"/>
+<link rel="alternate" hreflang="ar" href="https://appdevelopsk.com/support/face-vibe/ar/"/>
+<link rel="alternate" hreflang="th" href="https://appdevelopsk.com/support/face-vibe/th/"/>
+<link rel="alternate" hreflang="id" href="https://appdevelopsk.com/support/face-vibe/id/"/>
+<link rel="alternate" hreflang="tr" href="https://appdevelopsk.com/support/face-vibe/tr/"/>
+<link rel="alternate" hreflang="nl" href="https://appdevelopsk.com/support/face-vibe/nl/"/>
+<link rel="alternate" hreflang="vi" href="https://appdevelopsk.com/support/face-vibe/vi/"/>
+<link rel="alternate" hreflang="x-default" href="https://appdevelopsk.com/support/face-vibe/"/>
+<!--/i18n-alt-->
+</head>
+<body>
+<nav><div class="nav-inner"><a href="/zh/" class="nav-logo">SK APPS</a></div></nav>
+<div class="hero">
+  <div class="hero-emoji">✨</div>
+  <h1>FaceVibe: 面相心情解读</h1>
+  <p>面相性格测试：扫描你的自拍照，几秒内解读你的性格特质与当下心情</p>
+  <p style="text-align:center;margin-top:16px"><a href="https://play.google.com/store/apps/details?id=jp.appdevelopsk.facevibe&amp;utm_source=appdevelopsk&amp;utm_medium=web&amp;utm_campaign=support_face-vibe&amp;referrer=utm_source%3Dappdevelopsk%26utm_medium%3Dweb%26utm_campaign%3Dsupport_face-vibe&amp;hl=zh" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#111;color:#fff;font-weight:700;text-decoration:none" rel="noopener" target="_blank">下载 · Google Play</a>
+      <a href="/play/face-vibe/" class="contact-btn" style="background:#3c4043;color:#fff;margin-left:6px">在浏览器中试用</a></p>
+</div>
+<div class="container">
+  <div class="card">
+    <h2>FaceVibe: 面相心情解读</h2>
+<p>Face Vibe 通过自拍解读您独特的个性，几秒钟内即可揭示 5 项主要性格特质！</p>
+<p>使用方法：<br/>• 用前置摄像头拍一张自拍<br/>• 应用会分析您的照片并显示 5 项性格特质<br/>• 查看您在创造力、活力、智慧等方面的得分<br/>• 在社交媒体上与朋友分享您的气质卡片</p>
+<p>您的性格特质：<br/>富有创意 • 善于分析 • 精力充沛 • 沉着冷静 • 睿智 • 爱玩 • 热情 • 直觉敏锐 • 爱冒险 • 善解人意 • 意志坚定 • 富有魅力</p>
+<p>分享您的气质：<br/>生成一张精美的气质卡片并分享给朋友。比较彼此的气质，看看你们有多合拍！</p>
+<p>* 仅供娱乐。结果为趣味生成，不应视为科学或专业的性格分析。</p>
+<p>立即试用 Face Vibe，看看您的脸透露了什么！</p>
+  </div>
+  <div class="card">
+    <h2>常见问题</h2>
+    <ul>
+<li><strong>如何恢复购买？</strong><br/>打开应用，进入设置，点击&quot;恢复购买&quot;。</li>
+<li><strong>应用崩溃了怎么办？</strong><br/>尝试强制关闭并重启应用。确保已安装最新版本。如果问题持续，请重新安装应用。</li>
+<li><strong>如何取消订阅？</strong><br/>前往设备设置 → Apple ID → 订阅（iOS）或 Google Play → 订阅（Android），选择应用并取消。</li>
+<li><strong>可以离线使用吗？</strong><br/>许多功能支持离线使用。需要网络连接的功能会显示通知。</li>
+<li><strong>支持哪些语言？</strong><br/>支持17种语言：英语、日语、中文（简体和繁体）、韩语、西班牙语、葡萄牙语、法语、德语、意大利语、俄语、阿拉伯语、泰语、印尼语、土耳其语、荷兰语和越南语。</li>
+<li><strong>我有反馈或功能建议。</strong><br/>我们很乐意听取您的意见！请发送邮件至下方地址。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>联系我们</h2>
+    <p>有问题、发现bug或想提供反馈？我们通常在1-2个工作日内回复。</p>
+    <a href="mailto:app.develop.sk@gmail.com" class="contact-btn">app.develop.sk@gmail.com</a>
+  </div>
+</div>
+<footer>
+  <div class="footer-links"><a href="/zh/">首页</a> <a href="mailto:app.develop.sk@gmail.com">联系我们</a></div>
+  <!--i18n-langs--><p class="footer-links" style="flex-wrap:wrap;gap:6px 14px;margin-top:10px"><a href="/support/face-vibe/zh/" hreflang="en" lang="en">English</a> <a href="/support/face-vibe/ja/" hreflang="ja" lang="ja">日本語</a> <a href="/support/face-vibe/zh/" hreflang="zh" lang="zh" aria-current="page">简体中文</a> <a href="/support/face-vibe/zh-TW/" hreflang="zh-TW" lang="zh-TW">繁體中文</a> <a href="/support/face-vibe/ko/" hreflang="ko" lang="ko">한국어</a> <a href="/support/face-vibe/es/" hreflang="es" lang="es">Español</a> <a href="/support/face-vibe/pt/" hreflang="pt" lang="pt">Português</a> <a href="/support/face-vibe/fr/" hreflang="fr" lang="fr">Français</a> <a href="/support/face-vibe/de/" hreflang="de" lang="de">Deutsch</a> <a href="/support/face-vibe/it/" hreflang="it" lang="it">Italiano</a> <a href="/support/face-vibe/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/support/face-vibe/ar/" hreflang="ar" lang="ar">العربية</a> <a href="/support/face-vibe/th/" hreflang="th" lang="th">ไทย</a> <a href="/support/face-vibe/id/" hreflang="id" lang="id">Indonesia</a> <a href="/support/face-vibe/tr/" hreflang="tr" lang="tr">Türkçe</a> <a href="/support/face-vibe/nl/" hreflang="nl" lang="nl">Nederlands</a> <a href="/support/face-vibe/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></p><!--/i18n-langs-->
+  <p class="footer-copy">&copy; 2026 SK APPS. 版权所有。</p>
+</footer>
+</body>
+</html>
