@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FrameGrade - Analyse photo | SK APPS</title>
+<meta name="description" content="Analyse photo : note cadrage, lumière et équilibre pour voir ce qui cloche"/>
+<link rel="canonical" href="https://appdevelopsk.com/support/smile-score/fr/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="SK APPS"/>
+<meta property="og:title" content="FrameGrade - Analyse photo"/>
+<meta property="og:description" content="Analyse photo : note cadrage, lumière et équilibre pour voir ce qui cloche"/>
+<meta property="og:url" content="https://appdevelopsk.com/support/smile-score/fr/"/>
+<meta property="og:image" content="https://appdevelopsk.com/icons/apps/smile-score.png"/>
+<meta name="twitter:card" content="summary"/>
+<link rel="icon" type="image/png" href="/favicon.png"/>
+<style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--c1:#3498db;--c2:#2980b9;--bg:#0a0a1a;--bg2:#111128;--card:#1a1a35;--t1:#e8eaf0;--t2:#9498b0;--accent:#6c7bff}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t1);line-height:1.6}
+    nav{position:sticky;top:0;z-index:100;background:rgba(10,10,26,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(108,123,255,.1);padding:0 24px}
+    .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+    .nav-logo{font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,#6c7bff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .hero{background:linear-gradient(135deg,var(--c1),var(--c2));text-align:center;padding:56px 24px 48px;position:relative;overflow:hidden}
+    .hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,var(--bg))}
+    .hero-emoji{font-size:3.5rem;margin-bottom:16px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
+    .hero h1{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;margin-bottom:8px}
+    .hero p{font-size:1rem;opacity:.9;max-width:500px;margin:0 auto}
+    .container{max-width:700px;margin:0 auto;padding:32px 20px 60px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:28px;margin-bottom:20px;transition:border-color .3s}
+    .card:hover{border-color:rgba(108,123,255,.15)}
+    .card h2{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--c1)}
+    .card p{color:var(--t2);font-size:.93rem;line-height:1.8}
+    .card ul{padding-left:0;list-style:none}
+    .card li{color:var(--t2);font-size:.93rem;line-height:1.8;margin-bottom:10px;padding-left:20px;position:relative}
+    .card li::before{content:"\2192";color:var(--c1);position:absolute;left:0;font-weight:600}
+    .card li strong{color:var(--t1)}
+    .contact-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;font-size:.93rem;transition:all .2s}
+    .contact-btn:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+    footer{border-top:1px solid rgba(255,255,255,.05);text-align:center;padding:32px 20px}
+    footer a{color:#6c7bff;text-decoration:none;font-size:.88rem;font-weight:500}
+    footer a:hover{color:#a29bfe}
+    .footer-links{display:flex;gap:20px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+    .footer-copy{color:var(--t2);font-size:.75rem;opacity:.5}
+  </style>
+<!--i18n-alt-->
+<link rel="alternate" hreflang="en" href="https://appdevelopsk.com/support/smile-score/"/>
+<link rel="alternate" hreflang="ja" href="https://appdevelopsk.com/support/smile-score/ja/"/>
+<link rel="alternate" hreflang="zh" href="https://appdevelopsk.com/support/smile-score/zh/"/>
+<link rel="alternate" hreflang="zh-TW" href="https://appdevelopsk.com/support/smile-score/zh-TW/"/>
+<link rel="alternate" hreflang="ko" href="https://appdevelopsk.com/support/smile-score/ko/"/>
+<link rel="alternate" hreflang="es" href="https://appdevelopsk.com/support/smile-score/es/"/>
+<link rel="alternate" hreflang="pt" href="https://appdevelopsk.com/support/smile-score/pt/"/>
+<link rel="alternate" hreflang="fr" href="https://appdevelopsk.com/support/smile-score/fr/"/>
+<link rel="alternate" hreflang="de" href="https://appdevelopsk.com/support/smile-score/de/"/>
+<link rel="alternate" hreflang="it" href="https://appdevelopsk.com/support/smile-score/it/"/>
+<link rel="alternate" hreflang="ru" href="https://appdevelopsk.com/support/smile-score/ru/"/>
+<link rel="alternate" hreflang="ar" href="https://appdevelopsk.com/support/smile-score/ar/"/>
+<link rel="alternate" hreflang="th" href="https://appdevelopsk.com/support/smile-score/th/"/>
+<link rel="alternate" hreflang="id" href="https://appdevelopsk.com/support/smile-score/id/"/>
+<link rel="alternate" hreflang="tr" href="https://appdevelopsk.com/support/smile-score/tr/"/>
+<link rel="alternate" hreflang="nl" href="https://appdevelopsk.com/support/smile-score/nl/"/>
+<link rel="alternate" hreflang="vi" href="https://appdevelopsk.com/support/smile-score/vi/"/>
+<link rel="alternate" hreflang="x-default" href="https://appdevelopsk.com/support/smile-score/"/>
+<!--/i18n-alt-->
+</head>
+<body>
+<nav><div class="nav-inner"><a href="/fr/" class="nav-logo">SK APPS</a></div></nav>
+<div class="hero">
+  <div class="hero-emoji">🖼️</div>
+  <h1>FrameGrade - Analyse photo</h1>
+  <p>Analyse photo : note cadrage, lumière et équilibre pour voir ce qui cloche</p>
+  <p style="text-align:center;margin-top:16px"><a href="https://play.google.com/store/apps/details?id=jp.appdevelopsk.smilescore&amp;utm_source=appdevelopsk&amp;utm_medium=web&amp;utm_campaign=support_smile-score&amp;referrer=utm_source%3Dappdevelopsk%26utm_medium%3Dweb%26utm_campaign%3Dsupport_smile-score&amp;hl=fr" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#111;color:#fff;font-weight:700;text-decoration:none" rel="noopener" target="_blank">Télécharger · Google Play</a></p>
+</div>
+<div class="container">
+  <div class="card">
+    <h2>FrameGrade - Analyse photo</h2>
+<p>Vous sentez que la photo ne va pas. FrameGrade vous dit sur quel point.</p>
+<p>Choisissez une image : cinq propriétés des pixels sont mesurées, chacune restituée avec le chiffre qui la fonde et ce qu&#x27;il faut changer.</p>
+<p>◆ Ce qui est mesuré<br/>• Exposition — la luminosité réelle du cadre, et de quel côté elle dérive<br/>• Détail perdu — la part de l&#x27;image brûlée en blanc pur ou bouchée en noir pur, dont rien ne sera récupérable<br/>• Netteté — la définition réelle des contours, pour repérer un flou de bougé avant de garder la vue<br/>• Dominante de couleur — l&#x27;écart de la balance des blancs par rapport au neutre, et son sens : orange, bleu, vert ou magenta<br/>• Régularité de l&#x27;éclairage — si un coin s&#x27;enfonce dans l&#x27;ombre, et lequel</p>
+<p>◆ Le chiffre, puis la correction<br/>Chaque constat affiche la mesure dont il provient. De combien la vue est sous-exposée. À quel degré elle est floue. Quel coin est sombre et dans quelle proportion. Puis une seule ligne sur ce qu&#x27;il faut faire autrement : stabiliser l&#x27;appareil, fermer d&#x27;un diaph, régler la balance des blancs sur la lumière dans laquelle vous êtes réellement.</p>
+<p>◆ Mesuré, jamais deviné<br/>Aucune note, aucun modèle, aucun hasard. La même photo donne toujours la même réponse, parce que chaque chiffre est une propriété directe de ses pixels.</p>
+<p>◆ Utile avant de garder la prise<br/>Vérifiez une vue sur place et refaites-la tant que la scène est encore là, ou reprenez ce que vous avez rapporté et comprenez pourquoi l&#x27;une d&#x27;elles n&#x27;a jamais été bonne.</p>
+<p>◆ Rien ne quitte votre téléphone<br/>Pas de compte, pas de connexion, pas d&#x27;envoi. Les photos sont lues sur votre appareil, mesurées, et jamais réécrites, copiées ni transmises.</p>
+<p>Gratuit, avec publicités. Un achat unique les supprime ; toutes les mesures restent gratuites dans les deux cas.</p>
+<p>Conditions d&#x27;utilisation : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</p>
+  </div>
+  <div class="card">
+    <h2>Questions fréquentes</h2>
+    <ul>
+<li><strong>Comment restaurer mon achat ?</strong><br/>Ouvrez l&#x27;app, allez dans Paramètres et appuyez sur « Restaurer les achats ».</li>
+<li><strong>L&#x27;app plante. Que faire ?</strong><br/>Essayez de forcer la fermeture et de redémarrer l&#x27;app. Assurez-vous d&#x27;avoir la dernière version. Si le problème persiste, réinstallez l&#x27;app.</li>
+<li><strong>Comment annuler un abonnement ?</strong><br/>Allez dans Réglages → Apple ID → Abonnements (iOS) ou Google Play → Abonnements (Android), sélectionnez l&#x27;app et annulez.</li>
+<li><strong>Puis-je utiliser l&#x27;app hors ligne ?</strong><br/>De nombreuses fonctionnalités fonctionnent hors ligne. Celles nécessitant internet afficheront une notification.</li>
+<li><strong>Quelles langues sont prises en charge ?</strong><br/>17 langues : anglais, japonais, chinois (simplifié et traditionnel), coréen, espagnol, portugais, français, allemand, italien, russe, arabe, thaï, indonésien, turc, néerlandais et vietnamien.</li>
+<li><strong>J&#x27;ai un retour ou une demande de fonctionnalité.</strong><br/>Nous serions ravis de vous entendre ! Envoyez-nous un email à l&#x27;adresse ci-dessous.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Contact</h2>
+    <p>Questions, bugs ou commentaires ? Nous répondons généralement sous 1-2 jours ouvrés.</p>
+    <a href="mailto:app.develop.sk@gmail.com" class="contact-btn">app.develop.sk@gmail.com</a>
+  </div>
+</div>
+<footer>
+  <div class="footer-links"><a href="/fr/">Accueil</a> <a href="mailto:app.develop.sk@gmail.com">Contact</a></div>
+  <!--i18n-langs--><p class="footer-links" style="flex-wrap:wrap;gap:6px 14px;margin-top:10px"><a href="/support/smile-score/fr/" hreflang="en" lang="en">English</a> <a href="/support/smile-score/ja/" hreflang="ja" lang="ja">日本語</a> <a href="/support/smile-score/zh/" hreflang="zh" lang="zh">简体中文</a> <a href="/support/smile-score/zh-TW/" hreflang="zh-TW" lang="zh-TW">繁體中文</a> <a href="/support/smile-score/ko/" hreflang="ko" lang="ko">한국어</a> <a href="/support/smile-score/es/" hreflang="es" lang="es">Español</a> <a href="/support/smile-score/pt/" hreflang="pt" lang="pt">Português</a> <a href="/support/smile-score/fr/" hreflang="fr" lang="fr" aria-current="page">Français</a> <a href="/support/smile-score/de/" hreflang="de" lang="de">Deutsch</a> <a href="/support/smile-score/it/" hreflang="it" lang="it">Italiano</a> <a href="/support/smile-score/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/support/smile-score/ar/" hreflang="ar" lang="ar">العربية</a> <a href="/support/smile-score/th/" hreflang="th" lang="th">ไทย</a> <a href="/support/smile-score/id/" hreflang="id" lang="id">Indonesia</a> <a href="/support/smile-score/tr/" hreflang="tr" lang="tr">Türkçe</a> <a href="/support/smile-score/nl/" hreflang="nl" lang="nl">Nederlands</a> <a href="/support/smile-score/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></p><!--/i18n-langs-->
+  <p class="footer-copy">&copy; 2026 SK APPS. Tous droits réservés.</p>
+</footer>
+</body>
+</html>

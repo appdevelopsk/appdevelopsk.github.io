@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SheetDecode - Excel数式の解読 | SK APPS</title>
+<meta name="description" content="自分が書いたのではない数式を貼り付けるだけ。SheetDecodeがそのすべての部分を説明し、間違いを見つけ出します。"/>
+<link rel="canonical" href="https://appdevelopsk.com/support/sheetdecode/ja/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="SK APPS"/>
+<meta property="og:title" content="SheetDecode - Excel数式の解読"/>
+<meta property="og:description" content="自分が書いたのではない数式を貼り付けるだけ。SheetDecodeがそのすべての部分を説明し、間違いを見つけ出します。"/>
+<meta property="og:url" content="https://appdevelopsk.com/support/sheetdecode/ja/"/>
+<meta property="og:image" content="https://appdevelopsk.com/og-image.png"/>
+<meta name="twitter:card" content="summary"/>
+<link rel="icon" type="image/png" href="/favicon.png"/>
+<style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--c1:#3498db;--c2:#2980b9;--bg:#0a0a1a;--bg2:#111128;--card:#1a1a35;--t1:#e8eaf0;--t2:#9498b0;--accent:#6c7bff}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t1);line-height:1.6}
+    nav{position:sticky;top:0;z-index:100;background:rgba(10,10,26,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(108,123,255,.1);padding:0 24px}
+    .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+    .nav-logo{font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,#6c7bff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .hero{background:linear-gradient(135deg,var(--c1),var(--c2));text-align:center;padding:56px 24px 48px;position:relative;overflow:hidden}
+    .hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,var(--bg))}
+    .hero-emoji{font-size:3.5rem;margin-bottom:16px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
+    .hero h1{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;margin-bottom:8px}
+    .hero p{font-size:1rem;opacity:.9;max-width:500px;margin:0 auto}
+    .container{max-width:700px;margin:0 auto;padding:32px 20px 60px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:28px;margin-bottom:20px;transition:border-color .3s}
+    .card:hover{border-color:rgba(108,123,255,.15)}
+    .card h2{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--c1)}
+    .card p{color:var(--t2);font-size:.93rem;line-height:1.8}
+    .card ul{padding-left:0;list-style:none}
+    .card li{color:var(--t2);font-size:.93rem;line-height:1.8;margin-bottom:10px;padding-left:20px;position:relative}
+    .card li::before{content:"\2192";color:var(--c1);position:absolute;left:0;font-weight:600}
+    .card li strong{color:var(--t1)}
+    .contact-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:600;font-size:.93rem;transition:all .2s}
+    .contact-btn:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+    footer{border-top:1px solid rgba(255,255,255,.05);text-align:center;padding:32px 20px}
+    footer a{color:#6c7bff;text-decoration:none;font-size:.88rem;font-weight:500}
+    footer a:hover{color:#a29bfe}
+    .footer-links{display:flex;gap:20px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+    .footer-copy{color:var(--t2);font-size:.75rem;opacity:.5}
+  </style>
+<!--i18n-alt-->
+<link rel="alternate" hreflang="en" href="https://appdevelopsk.com/support/sheetdecode/"/>
+<link rel="alternate" hreflang="ja" href="https://appdevelopsk.com/support/sheetdecode/ja/"/>
+<link rel="alternate" hreflang="zh" href="https://appdevelopsk.com/support/sheetdecode/zh/"/>
+<link rel="alternate" hreflang="zh-TW" href="https://appdevelopsk.com/support/sheetdecode/zh-TW/"/>
+<link rel="alternate" hreflang="ko" href="https://appdevelopsk.com/support/sheetdecode/ko/"/>
+<link rel="alternate" hreflang="es" href="https://appdevelopsk.com/support/sheetdecode/es/"/>
+<link rel="alternate" hreflang="pt" href="https://appdevelopsk.com/support/sheetdecode/pt/"/>
+<link rel="alternate" hreflang="fr" href="https://appdevelopsk.com/support/sheetdecode/fr/"/>
+<link rel="alternate" hreflang="de" href="https://appdevelopsk.com/support/sheetdecode/de/"/>
+<link rel="alternate" hreflang="it" href="https://appdevelopsk.com/support/sheetdecode/it/"/>
+<link rel="alternate" hreflang="ru" href="https://appdevelopsk.com/support/sheetdecode/ru/"/>
+<link rel="alternate" hreflang="ar" href="https://appdevelopsk.com/support/sheetdecode/ar/"/>
+<link rel="alternate" hreflang="th" href="https://appdevelopsk.com/support/sheetdecode/th/"/>
+<link rel="alternate" hreflang="id" href="https://appdevelopsk.com/support/sheetdecode/id/"/>
+<link rel="alternate" hreflang="tr" href="https://appdevelopsk.com/support/sheetdecode/tr/"/>
+<link rel="alternate" hreflang="nl" href="https://appdevelopsk.com/support/sheetdecode/nl/"/>
+<link rel="alternate" hreflang="vi" href="https://appdevelopsk.com/support/sheetdecode/vi/"/>
+<link rel="alternate" hreflang="x-default" href="https://appdevelopsk.com/support/sheetdecode/"/>
+<!--/i18n-alt-->
+</head>
+<body>
+<nav><div class="nav-inner"><a href="/ja/" class="nav-logo">SK APPS</a></div></nav>
+<div class="hero">
+  <div class="hero-emoji"></div>
+  <h1>SheetDecode - Excel数式の解読</h1>
+  <p>自分が書いたのではない数式を貼り付けるだけ。SheetDecodeがそのすべての部分を説明し、間違いを見つけ出します。</p>
+  <p style="text-align:center;margin-top:16px"><a href="https://play.google.com/store/apps/details?id=jp.appdevelopsk.excelformula&amp;utm_source=appdevelopsk&amp;utm_medium=web&amp;utm_campaign=support_sheetdecode&amp;referrer=utm_source%3Dappdevelopsk%26utm_medium%3Dweb%26utm_campaign%3Dsupport_sheetdecode&amp;hl=ja" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#111;color:#fff;font-weight:700;text-decoration:none" rel="noopener" target="_blank">ダウンロード · Google Play</a></p>
+</div>
+<div class="container">
+  <div class="card">
+    <h2>SheetDecode - Excel数式の解読</h2>
+<p>他の人が作った表計算ファイルを開いてセルをクリックすると、数式バーには10分とブラウザのタブ3つがなければ理解できない文字列が並んでいます。SheetDecodeは、それを数秒で読み解いて教えてくれます。</p>
+<p>どんな数式も読み解く<br/>数式を貼り付けるだけで、SheetDecodeが実際に計算される順序に分解し、それぞれの引数が何のためのものかを説明します。どの範囲が検索され、どれが合計され、どの値が代替値なのか。入れ子になった関数は、括弧の壁ではなくインデントされたアウトラインになります。</p>
+<p>落とし穴に気づく<br/>エラーにならず、ただ間違った数字を返すだけのミスもあります。近似一致のままになった検索。引用符が抜けた条件。SUMIFの2つの範囲が逆。SheetDecodeは、その数式の形が陥りやすい落とし穴を、代償を払う前に指摘します。</p>
+<p>赤いエラーを直す<br/>#REF!、#VALUE!、#N/A、#DIV/0!、#NAME?、#NUM!、#NULL!、#SPILL! のすべてをやさしい言葉で解説し、まず確認すべき原因と、原因ごとの対処法を示します。数式を読み込んでいるときは、その数式が起こしやすいエラーが上位に表示されます。</p>
+<p>知りたいことに答えるリファレンス<br/>約50の関数を、数式を「書く人」ではなく「読む人」の視点で解説。何をする関数か、各引数の意味、そして多くの人が誤解している点。</p>
+<p>軽快に使える<br/>• 完全オフラインで動作 — 貼り付けた内容が端末の外に出ることはありません<br/>• アカウント不要、サインイン不要、解析した内容の収集もありません<br/>• 17言語に対応</p>
+<p>利用規約 (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</p>
+  </div>
+  <div class="card">
+    <h2>よくある質問</h2>
+    <ul>
+<li><strong>購入を復元するには？</strong><br/>アプリを開き、設定から「購入を復元」をタップしてください。</li>
+<li><strong>アプリがクラッシュします。どうすればいいですか？</strong><br/>アプリを強制終了して再起動してください。最新バージョンがインストールされていることを確認してください。問題が続く場合は再インストールしてください。</li>
+<li><strong>サブスクリプションをキャンセルするには？</strong><br/>端末の設定 → Apple ID → サブスクリプション（iOS）またはGoogle Play → 定期購入（Android）から該当アプリを選択してキャンセルしてください。</li>
+<li><strong>オフラインで使えますか？</strong><br/>多くの機能はオフラインで動作します。インターネット接続が必要な機能は通知が表示されます。</li>
+<li><strong>対応言語は？</strong><br/>17言語に対応：英語、日本語、中国語（簡体字・繁体字）、韓国語、スペイン語、ポルトガル語、フランス語、ドイツ語、イタリア語、ロシア語、アラビア語、タイ語、インドネシア語、トルコ語、オランダ語、ベトナム語。</li>
+<li><strong>フィードバックや機能リクエストがあります。</strong><br/>ぜひお聞かせください！下記のメールアドレスまでご連絡ください。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>お問い合わせ</h2>
+    <p>ご質問、バグ報告、フィードバックがありましたらお気軽にどうぞ。通常1〜2営業日以内に返信いたします。</p>
+    <a href="mailto:app.develop.sk@gmail.com" class="contact-btn">app.develop.sk@gmail.com</a>
+  </div>
+</div>
+<footer>
+  <div class="footer-links"><a href="/ja/">ホーム</a> <a href="mailto:app.develop.sk@gmail.com">お問い合わせ</a></div>
+  <!--i18n-langs--><p class="footer-links" style="flex-wrap:wrap;gap:6px 14px;margin-top:10px"><a href="/support/sheetdecode/ja/" hreflang="en" lang="en">English</a> <a href="/support/sheetdecode/ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a> <a href="/support/sheetdecode/zh/" hreflang="zh" lang="zh">简体中文</a> <a href="/support/sheetdecode/zh-TW/" hreflang="zh-TW" lang="zh-TW">繁體中文</a> <a href="/support/sheetdecode/ko/" hreflang="ko" lang="ko">한국어</a> <a href="/support/sheetdecode/es/" hreflang="es" lang="es">Español</a> <a href="/support/sheetdecode/pt/" hreflang="pt" lang="pt">Português</a> <a href="/support/sheetdecode/fr/" hreflang="fr" lang="fr">Français</a> <a href="/support/sheetdecode/de/" hreflang="de" lang="de">Deutsch</a> <a href="/support/sheetdecode/it/" hreflang="it" lang="it">Italiano</a> <a href="/support/sheetdecode/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/support/sheetdecode/ar/" hreflang="ar" lang="ar">العربية</a> <a href="/support/sheetdecode/th/" hreflang="th" lang="th">ไทย</a> <a href="/support/sheetdecode/id/" hreflang="id" lang="id">Indonesia</a> <a href="/support/sheetdecode/tr/" hreflang="tr" lang="tr">Türkçe</a> <a href="/support/sheetdecode/nl/" hreflang="nl" lang="nl">Nederlands</a> <a href="/support/sheetdecode/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></p><!--/i18n-langs-->
+  <p class="footer-copy">&copy; 2026 SK APPS. All rights reserved.</p>
+</footer>
+</body>
+</html>
