@@ -57,16 +57,21 @@
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a || !window.gtag) return;
       var href = a.getAttribute('href') || '';
+      var top = a.closest('.top-apps');
       if (/play\.google\.com|apps\.apple\.com/.test(href)) {
-        gtag('event', 'download_click', {
+        var dl = {
           store: /apple/.test(href) ? 'app_store' : 'google_play',
-          location: a.closest('footer') ? 'footer' : (a.closest('.hero') ? 'hero' : 'other'),
+          location: top ? 'hero_top_apps' : (a.closest('footer') ? 'footer' : (a.closest('.hero') ? 'hero' : 'other')),
           link_url: href
-        });
-      } else if (a.classList.contains('discovery-link')) {
-        gtag('event', 'discovery_nav_click', { guide: a.getAttribute('data-guide') || 'catalog', origin: 'homepage' });
-      } else if (a.classList.contains('app-card')) {
-        gtag('event', 'app_detail_click', { app_slug: href.replace(/^support\//, '').replace(/\/$/, ''), placement: 'homepage_card' });
+        };
+        if (a.getAttribute('data-app')) dl.app_slug = a.getAttribute('data-app');
+        gtag('event', 'download_click', dl);
+      } else if (a.classList.contains('discovery-link') || a.classList.contains('top-app-web')) {
+        gtag('event', 'discovery_nav_click', { guide: a.getAttribute('data-guide') || 'catalog', origin: top ? 'home_top_apps' : 'homepage' });
+      } else if (a.classList.contains('app-card') || a.classList.contains('top-app-main')) {
+        var slug = a.getAttribute('data-app') || href.replace(/^\/?support\//, '').replace(/\/.*$/, '');
+        if (top) gtag('event', 'app_detail_click', { app_slug: slug, placement: 'home_top_apps' });
+        else gtag('event', 'app_detail_click', { app_slug: slug, placement: 'homepage_card' });
       } else if (/pickly\.blog|toolify365\.com|fxea365\.com/.test(href)) {
         gtag('event', 'crosspromo_click', { link_url: href });
       }
@@ -306,6 +311,29 @@
       .hero { padding-top: 100px; }
     }
   
+    /* 主力アプリ(ファーストビュー) 2026-12-10 */
+    /* nav{position:fixed} が <nav class="discovery-links"> にも効き、分類チップが画面上部に貼り付いて見出しとナビを隠していた */
+    .discovery-links{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;z-index:auto}
+    .hero-content{width:100%}
+    .top-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:760px;margin:0 auto 22px;text-align:left}
+    .top-app{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:var(--bg-card);border:1px solid rgba(255,255,255,.08)}
+    .top-app-main{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-decoration:none;color:inherit}
+    .top-app-main img,.top-app-ph{width:44px;height:44px;border-radius:11px;flex-shrink:0;object-fit:cover}
+    .top-app-ph{display:flex;align-items:center;justify-content:center;background:rgba(108,123,255,.18);font-size:1rem}
+    .top-app-txt{min-width:0}
+    .top-app-txt b,.top-app-txt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .top-app-txt b{font-size:.95rem}
+    .top-app-txt span{font-size:.78rem;color:var(--text-secondary)}
+    .top-app-play,.top-app-web{flex-shrink:0;border-radius:999px;font-size:.8rem;font-weight:700;text-decoration:none;white-space:nowrap}
+    .top-app-play{padding:8px 12px;background:var(--accent);color:#fff}
+    .top-app-web{padding:7px 10px;border:1px solid rgba(155,169,255,.5);color:var(--text-primary)}
+    .top-app a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    @media (max-width: 768px) {
+      .hero { padding-top: 84px; }
+      .hero h1 { font-size: 2rem; margin-bottom: 12px; }
+      .hero p { margin-bottom: 18px; }
+      .top-apps { grid-template-columns: minmax(0,1fr); gap: 8px; }
+    }
     .discovery-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1100px;margin:10px auto 30px;padding:0 24px}
     .discovery-links a{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(155,169,255,.5);border-radius:999px;padding:10px 16px;color:var(--text-primary);background:rgba(108,123,255,.13);text-decoration:none;font-weight:650;font-size:.91rem}
     .discovery-links a:hover,.discovery-links a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -392,6 +420,13 @@
     <div class="hero-badge" data-i18n="hero_badge">探索 Google Play 應用</div>
     <h1 data-i18n-html="hero_title">創新的<span class="gradient">行動體驗</span></h1>
     <p data-i18n="hero_desc">我們打造有趣、實用、設計精美的應用——從燒腦遊戲到AI工具和日常實用程式。</p>
+    <div class="top-apps" id="top-apps">
+      <div class="top-app"><a class="top-app-main" data-app="debate-me" href="/support/debate-me/zh-TW/"><img src="/icons/debate-me.png" alt="" width="44" height="44"><span class="top-app-txt"><b>Debate Me</b><span data-app-desc="debate-me">與AI辯論，磨練你的論點</span></span></a><a class="top-app-web" data-guide="debate-topics" href="https://debateme.appdevelopsk.com/t/zh_TW" aria-label="Debate Me — Web">Web</a><a class="top-app-play" data-app="debate-me" href="https://play.google.com/store/apps/details?id=jp.appdevelopsk.debate_me&amp;utm_source=appdevelopsk&amp;utm_medium=web&amp;utm_campaign=home_top&amp;utm_content=debate-me&amp;referrer=utm_source%3Dappdevelopsk%26utm_medium%3Dweb%26utm_campaign%3Dhome_top%26utm_content%3Ddebate-me" target="_blank" rel="noopener" aria-label="Debate Me — Google Play">Google Play</a></div>
+      <div class="top-app"><a class="top-app-main" data-app="future-me" href="/support/future-me/zh-TW/"><img src="/icons/future-me.png" alt="" width="44" height="44"><span class="top-app-txt"><b>FutureMe</b><span data-app-desc="future-me">透過 AI 探索未來情境與自我反思。</span></span></a><a class="top-app-play" data-app="future-me" href="https://play.google.com/store/apps/details?id=com.futureme.future_me&amp;utm_source=appdevelopsk&amp;utm_medium=web&amp;utm_campaign=home_top&amp;utm_content=future-me&amp;referrer=utm_source%3Dappdevelopsk%26utm_medium%3Dweb%26utm_campaign%3Dhome_top%26utm_content%3Dfuture-me" target="_blank" rel="noopener" aria-label="FutureMe — Google Play">Google Play</a></div>
+      <div class="top-app"><a class="top-app-main" data-app="idea-market" href="/support/idea-market/zh-TW/"><img src="/icons/apps/idea-market.png" alt="" width="44" height="44"><span class="top-app-txt"><b>Idea Market</b><span data-app-desc="idea-market">瀏覽創業點子，發表你的想法。</span></span></a><a class="top-app-play" data-app="idea-market" href="https://play.google.com/store/apps/details?id=jp.appdevelopsk.ideamarket&amp;utm_source=appdevelopsk&amp;utm_medium=web&amp;utm_campaign=home_top&amp;utm_content=idea-market&amp;referrer=utm_source%3Dappdevelopsk%26utm_medium%3Dweb%26utm_campaign%3Dhome_top%26utm_content%3Didea-market" target="_blank" rel="noopener" aria-label="Idea Market — Google Play">Google Play</a></div>
+      <div class="top-app"><a class="top-app-main top-app-web-main" data-app="dotchi" href="https://dotchi.appdevelopsk.com/q"><span class="top-app-ph" aria-hidden="true">A/B</span><span class="top-app-txt"><b>Dotchi</b><span data-app-desc="dotchi">二選一投票，立即查看結果。</span></span></a><a class="top-app-play" data-app="dotchi" href="https://play.google.com/store/apps/details?id=com.dotchi.dotchi_app&amp;utm_source=appdevelopsk&amp;utm_medium=web&amp;utm_campaign=home_top&amp;utm_content=dotchi&amp;referrer=utm_source%3Dappdevelopsk%26utm_medium%3Dweb%26utm_campaign%3Dhome_top%26utm_content%3Ddotchi" target="_blank" rel="noopener" aria-label="Dotchi — Google Play">Google Play</a></div>
+      <div class="top-app"><a class="top-app-main" data-app="tappitsu-battle" href="/support/tappitsu-battle/zh-TW/"><img src="/icons/apps/tappitsu-battle.png" alt="" width="44" height="44"><span class="top-app-txt"><b>Tappitsu Battle</b><span data-app-desc="tappitsu-battle">由 AI 評判書法之美，對戰一決高下。</span></span></a><a class="top-app-play" data-app="tappitsu-battle" href="https://play.google.com/store/apps/details?id=jp.appdevelopsk.tappitsubattle&amp;utm_source=appdevelopsk&amp;utm_medium=web&amp;utm_campaign=home_top&amp;utm_content=tappitsu-battle&amp;referrer=utm_source%3Dappdevelopsk%26utm_medium%3Dweb%26utm_campaign%3Dhome_top%26utm_content%3Dtappitsu-battle" target="_blank" rel="noopener" aria-label="Tappitsu Battle — Google Play">Google Play</a></div>
+    </div>
     <div class="hero-buttons">
       <a href="https://play.google.com/store/apps/dev?id=7594721997967679516&amp;utm_source=appdevelopsk&amp;utm_medium=web&amp;utm_campaign=home&amp;referrer=utm_source%3Dappdevelopsk%26utm_medium%3Dweb%26utm_campaign%3Dhome" class="btn btn-primary" rel="noopener" target="_blank">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-1.707l2.033 1.18c.558.322.558 1.318 0 1.64l-2.033 1.18-2.546-2.5 2.546-2.5zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
@@ -1454,6 +1489,8 @@ const FUTURE_ME_DESC={"en":"AI-powered future scenarios and reflection.","ja":"A
 Object.keys(FUTURE_ME_DESC).forEach(lang=>{if(APP_DESC[lang])APP_DESC[lang]['future-me']=FUTURE_ME_DESC[lang];});
 const TAPPITSU_DESC={"en": "Beautiful handwriting, judged by AI — duel your way to the top.", "zh": "AI 评判书法之美，对战一决高下。", "zh_TW": "由 AI 評判書法之美，對戰一決高下。", "ko": "AI가 심사하는 손글씨 대결로 정상에 도전하세요.", "es": "Caligrafía juzgada por IA: compite en duelos y llega a la cima.", "pt": "Caligrafia avaliada por IA: vença duelos e chegue ao topo.", "fr": "Une belle écriture jugée par l'IA : affrontez d'autres joueurs en duel.", "de": "Schöne Handschrift, von KI bewertet – miss dich im Duell.", "it": "Bella calligrafia giudicata dall'IA: sfida gli altri a duello.", "ru": "Красивый почерк оценивает ИИ — сражайтесь в дуэлях за первое место.", "ar": "خط جميل يقيّمه الذكاء الاصطناعي — نافس في مبارزات حتى القمة.", "th": "ลายมือสวยตัดสินโดย AI — ดวลกันเพื่อขึ้นสู่อันดับสูงสุด", "id": "Tulisan tangan indah dinilai AI — berduel hingga ke puncak.", "tr": "Güzel el yazısını yapay zekâ değerlendirir — düellolarda zirveye çık.", "nl": "Mooi handschrift, beoordeeld door AI — duelleer je naar de top.", "vi": "Chữ viết đẹp do AI chấm điểm — thi đấu để lên đỉnh."};
 Object.keys(TAPPITSU_DESC).forEach(lang=>{if(APP_DESC[lang]&&!APP_DESC[lang]['tappitsu-battle'])APP_DESC[lang]['tappitsu-battle']=TAPPITSU_DESC[lang];});
+const TOP_APPS_DESC={en:{"idea-market":"Browse startup ideas and post your own.","dotchi":"This-or-that polls — vote and see the split."},ja:{"idea-market":"起業アイデアを見つけて、自分の案も投稿。","dotchi":"どっち派？2択の投票で結果がすぐ分かる。"},zh:{"idea-market":"浏览创业点子，发布你的想法。","dotchi":"二选一投票，立即查看结果。"},zh_TW:{"idea-market":"瀏覽創業點子，發表你的想法。","dotchi":"二選一投票，立即查看結果。"},ko:{"idea-market":"창업 아이디어를 둘러보고 내 아이디어도 올려보세요.","dotchi":"둘 중 하나 투표 — 결과를 바로 확인하세요."},es:{"idea-market":"Explora ideas de negocio y publica la tuya.","dotchi":"Encuestas de esto o aquello: vota y mira el resultado."},pt:{"idea-market":"Explore ideias de negócio e publique a sua.","dotchi":"Enquetes de isto ou aquilo: vote e veja o resultado."},fr:{"idea-market":"Parcourez des idées de startup et publiez la vôtre.","dotchi":"Sondages « ceci ou cela » : votez et voyez le résultat."},de:{"idea-market":"Start-up-Ideen entdecken und eigene posten.","dotchi":"Entweder-oder-Umfragen: abstimmen und Ergebnis sehen."},it:{"idea-market":"Esplora idee di business e pubblica la tua.","dotchi":"Sondaggi «questo o quello»: vota e guarda il risultato."},ru:{"idea-market":"Смотрите идеи для стартапов и публикуйте свои.","dotchi":"Опросы «или-или»: голосуйте и смотрите результат."},ar:{"idea-market":"تصفّح أفكار المشاريع وانشر فكرتك.","dotchi":"استطلاعات «هذا أم ذاك»: صوّت وشاهد النتيجة."},th:{"idea-market":"ดูไอเดียธุรกิจและโพสต์ไอเดียของคุณ","dotchi":"โพลสองตัวเลือก โหวตแล้วดูผลทันที"},id:{"idea-market":"Jelajahi ide bisnis dan posting idemu sendiri.","dotchi":"Polling pilih A atau B: pilih dan lihat hasilnya."},tr:{"idea-market":"Girişim fikirlerini keşfet, kendi fikrini paylaş.","dotchi":"İkisinden biri anketleri: oy ver, sonucu gör."},nl:{"idea-market":"Bekijk startup-ideeën en plaats je eigen idee.","dotchi":"Dit-of-dat-polls: stem en bekijk de uitslag."},vi:{"idea-market":"Khám phá ý tưởng khởi nghiệp và đăng ý tưởng của bạn.","dotchi":"Bình chọn A hay B: bỏ phiếu và xem kết quả."}};
+Object.keys(TOP_APPS_DESC).forEach(lang=>{if(APP_DESC[lang])Object.assign(APP_DESC[lang],TOP_APPS_DESC[lang]);});
 // Re-apply to current lang
 (function(){const l='zh_TW'||detectLang();const d=APP_DESC[l]||APP_DESC.en;document.querySelectorAll('[data-app-desc]').forEach(el=>{const k=el.getAttribute('data-app-desc');if(d[k])el.textContent=d[k];});})();
 
