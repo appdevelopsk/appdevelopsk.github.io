@@ -341,6 +341,26 @@
   ]
 }
   </script>
+<!--i18n-alt-->
+<link rel="alternate" hreflang="en" href="https://appdevelopsk.com/">
+<link rel="alternate" hreflang="ja" href="https://appdevelopsk.com/ja/">
+<link rel="alternate" hreflang="zh" href="https://appdevelopsk.com/zh/">
+<link rel="alternate" hreflang="zh-TW" href="https://appdevelopsk.com/zh-TW/">
+<link rel="alternate" hreflang="ko" href="https://appdevelopsk.com/ko/">
+<link rel="alternate" hreflang="es" href="https://appdevelopsk.com/es/">
+<link rel="alternate" hreflang="pt" href="https://appdevelopsk.com/pt/">
+<link rel="alternate" hreflang="fr" href="https://appdevelopsk.com/fr/">
+<link rel="alternate" hreflang="de" href="https://appdevelopsk.com/de/">
+<link rel="alternate" hreflang="it" href="https://appdevelopsk.com/it/">
+<link rel="alternate" hreflang="ru" href="https://appdevelopsk.com/ru/">
+<link rel="alternate" hreflang="ar" href="https://appdevelopsk.com/ar/">
+<link rel="alternate" hreflang="th" href="https://appdevelopsk.com/th/">
+<link rel="alternate" hreflang="id" href="https://appdevelopsk.com/id/">
+<link rel="alternate" hreflang="tr" href="https://appdevelopsk.com/tr/">
+<link rel="alternate" hreflang="nl" href="https://appdevelopsk.com/nl/">
+<link rel="alternate" hreflang="vi" href="https://appdevelopsk.com/vi/">
+<link rel="alternate" hreflang="x-default" href="https://appdevelopsk.com/">
+<!--/i18n-alt-->
 </head>
 <body>
 
@@ -1465,5 +1485,6 @@ applyNotify(localStorage.getItem('sk_lang')||detectLang());
 
 </script>
 
+<!--i18n-nav--><script>document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.lang-option');if(o&&o.dataset.lang){e.stopPropagation();var l=o.dataset.lang.replace('_','-');try{localStorage.setItem('sk_lang',o.dataset.lang)}catch(x){}location.href='/'+(l==='en'?'':l+'/');}},true);</script><!--/i18n-nav-->
 </body>
 </html>
