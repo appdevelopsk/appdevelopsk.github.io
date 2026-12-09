@@ -87,6 +87,24 @@
     }, true);
   </script>
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="en" href="https://appdevelopsk.com/support/keyclash/"/>
+<link rel="alternate" hreflang="ja" href="https://appdevelopsk.com/support/keyclash/ja/"/>
+<link rel="alternate" hreflang="zh" href="https://appdevelopsk.com/support/keyclash/zh/"/>
+<link rel="alternate" hreflang="zh-TW" href="https://appdevelopsk.com/support/keyclash/zh-TW/"/>
+<link rel="alternate" hreflang="ko" href="https://appdevelopsk.com/support/keyclash/ko/"/>
+<link rel="alternate" hreflang="es" href="https://appdevelopsk.com/support/keyclash/es/"/>
+<link rel="alternate" hreflang="pt" href="https://appdevelopsk.com/support/keyclash/pt/"/>
+<link rel="alternate" hreflang="fr" href="https://appdevelopsk.com/support/keyclash/fr/"/>
+<link rel="alternate" hreflang="de" href="https://appdevelopsk.com/support/keyclash/de/"/>
+<link rel="alternate" hreflang="it" href="https://appdevelopsk.com/support/keyclash/it/"/>
+<link rel="alternate" hreflang="ru" href="https://appdevelopsk.com/support/keyclash/ru/"/>
+<link rel="alternate" hreflang="ar" href="https://appdevelopsk.com/support/keyclash/ar/"/>
+<link rel="alternate" hreflang="th" href="https://appdevelopsk.com/support/keyclash/th/"/>
+<link rel="alternate" hreflang="id" href="https://appdevelopsk.com/support/keyclash/id/"/>
+<link rel="alternate" hreflang="tr" href="https://appdevelopsk.com/support/keyclash/tr/"/>
+<link rel="alternate" hreflang="nl" href="https://appdevelopsk.com/support/keyclash/nl/"/>
+<link rel="alternate" hreflang="vi" href="https://appdevelopsk.com/support/keyclash/vi/"/>
+<link rel="alternate" hreflang="x-default" href="https://appdevelopsk.com/support/keyclash/"/>
 </head>
 <body>
 <nav>
@@ -193,5 +211,6 @@ const FEAT_T={en:{0:"Real-time typing races",1:"WPM tracking",2:"Global leaderbo
 const __oF=applyLang;applyLang=function(l){__oF(l);const ft=FEAT_T[l]||FEAT_T.en;if(ft)document.querySelectorAll('[data-feat]').forEach(el=>{const k=el.getAttribute('data-feat');if(ft[k])el.textContent=ft[k];});};
 (function(){const l=localStorage.getItem('sk_lang')||detectLang();const ft=FEAT_T[l]||FEAT_T.en;if(ft)document.querySelectorAll('[data-feat]').forEach(el=>{const k=el.getAttribute('data-feat');if(ft[k])el.textContent=ft[k];});})();
 </script>
+<script>document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.lang-option');if(o&&o.dataset.lang){var l=o.dataset.lang.replace('_','-');location.href='/support/keyclash/'+(l==='en'?'':l+'/');}},true);</script>
 </body>
 </html>

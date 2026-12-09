@@ -87,6 +87,24 @@
     }, true);
   </script>
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="en" href="https://appdevelopsk.com/support/heritagetrace/"/>
+<link rel="alternate" hreflang="ja" href="https://appdevelopsk.com/support/heritagetrace/ja/"/>
+<link rel="alternate" hreflang="zh" href="https://appdevelopsk.com/support/heritagetrace/zh/"/>
+<link rel="alternate" hreflang="zh-TW" href="https://appdevelopsk.com/support/heritagetrace/zh-TW/"/>
+<link rel="alternate" hreflang="ko" href="https://appdevelopsk.com/support/heritagetrace/ko/"/>
+<link rel="alternate" hreflang="es" href="https://appdevelopsk.com/support/heritagetrace/es/"/>
+<link rel="alternate" hreflang="pt" href="https://appdevelopsk.com/support/heritagetrace/pt/"/>
+<link rel="alternate" hreflang="fr" href="https://appdevelopsk.com/support/heritagetrace/fr/"/>
+<link rel="alternate" hreflang="de" href="https://appdevelopsk.com/support/heritagetrace/de/"/>
+<link rel="alternate" hreflang="it" href="https://appdevelopsk.com/support/heritagetrace/it/"/>
+<link rel="alternate" hreflang="ru" href="https://appdevelopsk.com/support/heritagetrace/ru/"/>
+<link rel="alternate" hreflang="ar" href="https://appdevelopsk.com/support/heritagetrace/ar/"/>
+<link rel="alternate" hreflang="th" href="https://appdevelopsk.com/support/heritagetrace/th/"/>
+<link rel="alternate" hreflang="id" href="https://appdevelopsk.com/support/heritagetrace/id/"/>
+<link rel="alternate" hreflang="tr" href="https://appdevelopsk.com/support/heritagetrace/tr/"/>
+<link rel="alternate" hreflang="nl" href="https://appdevelopsk.com/support/heritagetrace/nl/"/>
+<link rel="alternate" hreflang="vi" href="https://appdevelopsk.com/support/heritagetrace/vi/"/>
+<link rel="alternate" hreflang="x-default" href="https://appdevelopsk.com/support/heritagetrace/"/>
 </head>
 <body>
 <nav>
@@ -193,5 +211,6 @@ const FEAT_T={en:{0:"1000+ heritage sites",1:"Virtual tours",2:"Historical conte
 const __oF=applyLang;applyLang=function(l){__oF(l);const ft=FEAT_T[l]||FEAT_T.en;if(ft)document.querySelectorAll('[data-feat]').forEach(el=>{const k=el.getAttribute('data-feat');if(ft[k])el.textContent=ft[k];});};
 (function(){const l=localStorage.getItem('sk_lang')||detectLang();const ft=FEAT_T[l]||FEAT_T.en;if(ft)document.querySelectorAll('[data-feat]').forEach(el=>{const k=el.getAttribute('data-feat');if(ft[k])el.textContent=ft[k];});})();
 </script>
+<script>document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.lang-option');if(o&&o.dataset.lang){var l=o.dataset.lang.replace('_','-');location.href='/support/heritagetrace/'+(l==='en'?'':l+'/');}},true);</script>
 </body>
 </html>
