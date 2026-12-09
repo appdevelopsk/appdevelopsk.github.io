@@ -86,6 +86,24 @@
     }, true);
   </script>
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="en" href="https://appdevelopsk.com/support/access-navi/"/>
+<link rel="alternate" hreflang="ja" href="https://appdevelopsk.com/support/access-navi/ja/"/>
+<link rel="alternate" hreflang="zh" href="https://appdevelopsk.com/support/access-navi/zh/"/>
+<link rel="alternate" hreflang="zh-TW" href="https://appdevelopsk.com/support/access-navi/zh-TW/"/>
+<link rel="alternate" hreflang="ko" href="https://appdevelopsk.com/support/access-navi/ko/"/>
+<link rel="alternate" hreflang="es" href="https://appdevelopsk.com/support/access-navi/es/"/>
+<link rel="alternate" hreflang="pt" href="https://appdevelopsk.com/support/access-navi/pt/"/>
+<link rel="alternate" hreflang="fr" href="https://appdevelopsk.com/support/access-navi/fr/"/>
+<link rel="alternate" hreflang="de" href="https://appdevelopsk.com/support/access-navi/de/"/>
+<link rel="alternate" hreflang="it" href="https://appdevelopsk.com/support/access-navi/it/"/>
+<link rel="alternate" hreflang="ru" href="https://appdevelopsk.com/support/access-navi/ru/"/>
+<link rel="alternate" hreflang="ar" href="https://appdevelopsk.com/support/access-navi/ar/"/>
+<link rel="alternate" hreflang="th" href="https://appdevelopsk.com/support/access-navi/th/"/>
+<link rel="alternate" hreflang="id" href="https://appdevelopsk.com/support/access-navi/id/"/>
+<link rel="alternate" hreflang="tr" href="https://appdevelopsk.com/support/access-navi/tr/"/>
+<link rel="alternate" hreflang="nl" href="https://appdevelopsk.com/support/access-navi/nl/"/>
+<link rel="alternate" hreflang="vi" href="https://appdevelopsk.com/support/access-navi/vi/"/>
+<link rel="alternate" hreflang="x-default" href="https://appdevelopsk.com/support/access-navi/"/>
 </head>
 <body>
 <nav>
@@ -196,5 +214,6 @@ const FEAT_T={en:{0:"Browse safety spots by city worldwide",1:"View safety score
 const __oF=applyLang;applyLang=function(l){__oF(l);var ft=FEAT_T[l]||FEAT_T.en;var g=document.querySelector('.features-grid');if(ft&&g){g.innerHTML='';Object.keys(ft).sort(function(a,b){return a-b;}).forEach(function(k){if(ft[k]){var d=document.createElement('div');d.className='feature';d.innerHTML='<div class="feature-dot"></div><span>'+ft[k]+'</span>';g.appendChild(d);}});}};
 (function(){var l=localStorage.getItem('sk_lang')||detectLang();var ft=FEAT_T[l]||FEAT_T.en;var g=document.querySelector('.features-grid');if(ft&&g){g.innerHTML='';Object.keys(ft).sort(function(a,b){return a-b;}).forEach(function(k){if(ft[k]){var d=document.createElement('div');d.className='feature';d.innerHTML='<div class="feature-dot"></div><span>'+ft[k]+'</span>';g.appendChild(d);}});}})();
 </script>
+<script>document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.lang-option');if(o&&o.dataset.lang){var l=o.dataset.lang.replace('_','-');location.href='/support/access-navi/'+(l==='en'?'':l+'/');}},true);</script>
 </body>
 </html>

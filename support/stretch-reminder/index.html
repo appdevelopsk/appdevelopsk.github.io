@@ -86,6 +86,24 @@
     }, true);
   </script>
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="en" href="https://appdevelopsk.com/support/stretch-reminder/"/>
+<link rel="alternate" hreflang="ja" href="https://appdevelopsk.com/support/stretch-reminder/ja/"/>
+<link rel="alternate" hreflang="zh" href="https://appdevelopsk.com/support/stretch-reminder/zh/"/>
+<link rel="alternate" hreflang="zh-TW" href="https://appdevelopsk.com/support/stretch-reminder/zh-TW/"/>
+<link rel="alternate" hreflang="ko" href="https://appdevelopsk.com/support/stretch-reminder/ko/"/>
+<link rel="alternate" hreflang="es" href="https://appdevelopsk.com/support/stretch-reminder/es/"/>
+<link rel="alternate" hreflang="pt" href="https://appdevelopsk.com/support/stretch-reminder/pt/"/>
+<link rel="alternate" hreflang="fr" href="https://appdevelopsk.com/support/stretch-reminder/fr/"/>
+<link rel="alternate" hreflang="de" href="https://appdevelopsk.com/support/stretch-reminder/de/"/>
+<link rel="alternate" hreflang="it" href="https://appdevelopsk.com/support/stretch-reminder/it/"/>
+<link rel="alternate" hreflang="ru" href="https://appdevelopsk.com/support/stretch-reminder/ru/"/>
+<link rel="alternate" hreflang="ar" href="https://appdevelopsk.com/support/stretch-reminder/ar/"/>
+<link rel="alternate" hreflang="th" href="https://appdevelopsk.com/support/stretch-reminder/th/"/>
+<link rel="alternate" hreflang="id" href="https://appdevelopsk.com/support/stretch-reminder/id/"/>
+<link rel="alternate" hreflang="tr" href="https://appdevelopsk.com/support/stretch-reminder/tr/"/>
+<link rel="alternate" hreflang="nl" href="https://appdevelopsk.com/support/stretch-reminder/nl/"/>
+<link rel="alternate" hreflang="vi" href="https://appdevelopsk.com/support/stretch-reminder/vi/"/>
+<link rel="alternate" hreflang="x-default" href="https://appdevelopsk.com/support/stretch-reminder/"/>
 </head>
 <body>
 <nav>
@@ -195,5 +213,6 @@ const FEAT_T={en:{0:"Regular stretch break reminders",1:"Guided stretching routi
 const __oF=applyLang;applyLang=function(l){__oF(l);var ft=FEAT_T[l]||FEAT_T.en;var g=document.querySelector('.features-grid');if(ft&&g){g.innerHTML='';Object.keys(ft).sort(function(a,b){return a-b;}).forEach(function(k){if(ft[k]){var d=document.createElement('div');d.className='feature';d.innerHTML='<div class="feature-dot"></div><span>'+ft[k]+'</span>';g.appendChild(d);}});}};
 (function(){var l=localStorage.getItem('sk_lang')||detectLang();var ft=FEAT_T[l]||FEAT_T.en;var g=document.querySelector('.features-grid');if(ft&&g){g.innerHTML='';Object.keys(ft).sort(function(a,b){return a-b;}).forEach(function(k){if(ft[k]){var d=document.createElement('div');d.className='feature';d.innerHTML='<div class="feature-dot"></div><span>'+ft[k]+'</span>';g.appendChild(d);}});}})();
 </script>
+<script>document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.lang-option');if(o&&o.dataset.lang){var l=o.dataset.lang.replace('_','-');location.href='/support/stretch-reminder/'+(l==='en'?'':l+'/');}},true);</script>
 </body>
 </html>

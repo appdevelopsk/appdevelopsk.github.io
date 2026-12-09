@@ -86,6 +86,24 @@
     }, true);
   </script>
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="en" href="https://appdevelopsk.com/support/tier-rank-me/"/>
+<link rel="alternate" hreflang="ja" href="https://appdevelopsk.com/support/tier-rank-me/ja/"/>
+<link rel="alternate" hreflang="zh" href="https://appdevelopsk.com/support/tier-rank-me/zh/"/>
+<link rel="alternate" hreflang="zh-TW" href="https://appdevelopsk.com/support/tier-rank-me/zh-TW/"/>
+<link rel="alternate" hreflang="ko" href="https://appdevelopsk.com/support/tier-rank-me/ko/"/>
+<link rel="alternate" hreflang="es" href="https://appdevelopsk.com/support/tier-rank-me/es/"/>
+<link rel="alternate" hreflang="pt" href="https://appdevelopsk.com/support/tier-rank-me/pt/"/>
+<link rel="alternate" hreflang="fr" href="https://appdevelopsk.com/support/tier-rank-me/fr/"/>
+<link rel="alternate" hreflang="de" href="https://appdevelopsk.com/support/tier-rank-me/de/"/>
+<link rel="alternate" hreflang="it" href="https://appdevelopsk.com/support/tier-rank-me/it/"/>
+<link rel="alternate" hreflang="ru" href="https://appdevelopsk.com/support/tier-rank-me/ru/"/>
+<link rel="alternate" hreflang="ar" href="https://appdevelopsk.com/support/tier-rank-me/ar/"/>
+<link rel="alternate" hreflang="th" href="https://appdevelopsk.com/support/tier-rank-me/th/"/>
+<link rel="alternate" hreflang="id" href="https://appdevelopsk.com/support/tier-rank-me/id/"/>
+<link rel="alternate" hreflang="tr" href="https://appdevelopsk.com/support/tier-rank-me/tr/"/>
+<link rel="alternate" hreflang="nl" href="https://appdevelopsk.com/support/tier-rank-me/nl/"/>
+<link rel="alternate" hreflang="vi" href="https://appdevelopsk.com/support/tier-rank-me/vi/"/>
+<link rel="alternate" hreflang="x-default" href="https://appdevelopsk.com/support/tier-rank-me/"/>
 </head>
 <body>
 <nav>
@@ -196,5 +214,6 @@ const FEAT_T={en:{0:"Drag-and-drop tier list builder",1:"Share with friends and 
 const __oF=applyLang;applyLang=function(l){__oF(l);var ft=FEAT_T[l]||FEAT_T.en;var g=document.querySelector('.features-grid');if(ft&&g){g.innerHTML='';Object.keys(ft).sort(function(a,b){return a-b;}).forEach(function(k){if(ft[k]){var d=document.createElement('div');d.className='feature';d.innerHTML='<div class="feature-dot"></div><span>'+ft[k]+'</span>';g.appendChild(d);}});}};
 (function(){var l=localStorage.getItem('sk_lang')||detectLang();var ft=FEAT_T[l]||FEAT_T.en;var g=document.querySelector('.features-grid');if(ft&&g){g.innerHTML='';Object.keys(ft).sort(function(a,b){return a-b;}).forEach(function(k){if(ft[k]){var d=document.createElement('div');d.className='feature';d.innerHTML='<div class="feature-dot"></div><span>'+ft[k]+'</span>';g.appendChild(d);}});}})();
 </script>
+<script>document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.lang-option');if(o&&o.dataset.lang){var l=o.dataset.lang.replace('_','-');location.href='/support/tier-rank-me/'+(l==='en'?'':l+'/');}},true);</script>
 </body>
 </html>

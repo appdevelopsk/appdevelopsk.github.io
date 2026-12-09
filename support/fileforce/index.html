@@ -86,6 +86,24 @@
     }, true);
   </script>
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="en" href="https://appdevelopsk.com/support/fileforce/"/>
+<link rel="alternate" hreflang="ja" href="https://appdevelopsk.com/support/fileforce/ja/"/>
+<link rel="alternate" hreflang="zh" href="https://appdevelopsk.com/support/fileforce/zh/"/>
+<link rel="alternate" hreflang="zh-TW" href="https://appdevelopsk.com/support/fileforce/zh-TW/"/>
+<link rel="alternate" hreflang="ko" href="https://appdevelopsk.com/support/fileforce/ko/"/>
+<link rel="alternate" hreflang="es" href="https://appdevelopsk.com/support/fileforce/es/"/>
+<link rel="alternate" hreflang="pt" href="https://appdevelopsk.com/support/fileforce/pt/"/>
+<link rel="alternate" hreflang="fr" href="https://appdevelopsk.com/support/fileforce/fr/"/>
+<link rel="alternate" hreflang="de" href="https://appdevelopsk.com/support/fileforce/de/"/>
+<link rel="alternate" hreflang="it" href="https://appdevelopsk.com/support/fileforce/it/"/>
+<link rel="alternate" hreflang="ru" href="https://appdevelopsk.com/support/fileforce/ru/"/>
+<link rel="alternate" hreflang="ar" href="https://appdevelopsk.com/support/fileforce/ar/"/>
+<link rel="alternate" hreflang="th" href="https://appdevelopsk.com/support/fileforce/th/"/>
+<link rel="alternate" hreflang="id" href="https://appdevelopsk.com/support/fileforce/id/"/>
+<link rel="alternate" hreflang="tr" href="https://appdevelopsk.com/support/fileforce/tr/"/>
+<link rel="alternate" hreflang="nl" href="https://appdevelopsk.com/support/fileforce/nl/"/>
+<link rel="alternate" hreflang="vi" href="https://appdevelopsk.com/support/fileforce/vi/"/>
+<link rel="alternate" hreflang="x-default" href="https://appdevelopsk.com/support/fileforce/"/>
 </head>
 <body>
 <nav>
@@ -196,5 +214,6 @@ const FEAT_T={en:{0:"Import files from any app or",1:"PDF viewer with annotation
 const __oF=applyLang;applyLang=function(l){__oF(l);var ft=FEAT_T[l]||FEAT_T.en;var g=document.querySelector('.features-grid');if(ft&&g){g.innerHTML='';Object.keys(ft).sort(function(a,b){return a-b;}).forEach(function(k){if(ft[k]){var d=document.createElement('div');d.className='feature';d.innerHTML='<div class="feature-dot"></div><span>'+ft[k]+'</span>';g.appendChild(d);}});}};
 (function(){var l=localStorage.getItem('sk_lang')||detectLang();var ft=FEAT_T[l]||FEAT_T.en;var g=document.querySelector('.features-grid');if(ft&&g){g.innerHTML='';Object.keys(ft).sort(function(a,b){return a-b;}).forEach(function(k){if(ft[k]){var d=document.createElement('div');d.className='feature';d.innerHTML='<div class="feature-dot"></div><span>'+ft[k]+'</span>';g.appendChild(d);}});}})();
 </script>
+<script>document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.lang-option');if(o&&o.dataset.lang){var l=o.dataset.lang.replace('_','-');location.href='/support/fileforce/'+(l==='en'?'':l+'/');}},true);</script>
 </body>
 </html>

@@ -86,6 +86,24 @@
     }, true);
   </script>
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="en" href="https://appdevelopsk.com/support/snap-judge/"/>
+<link rel="alternate" hreflang="ja" href="https://appdevelopsk.com/support/snap-judge/ja/"/>
+<link rel="alternate" hreflang="zh" href="https://appdevelopsk.com/support/snap-judge/zh/"/>
+<link rel="alternate" hreflang="zh-TW" href="https://appdevelopsk.com/support/snap-judge/zh-TW/"/>
+<link rel="alternate" hreflang="ko" href="https://appdevelopsk.com/support/snap-judge/ko/"/>
+<link rel="alternate" hreflang="es" href="https://appdevelopsk.com/support/snap-judge/es/"/>
+<link rel="alternate" hreflang="pt" href="https://appdevelopsk.com/support/snap-judge/pt/"/>
+<link rel="alternate" hreflang="fr" href="https://appdevelopsk.com/support/snap-judge/fr/"/>
+<link rel="alternate" hreflang="de" href="https://appdevelopsk.com/support/snap-judge/de/"/>
+<link rel="alternate" hreflang="it" href="https://appdevelopsk.com/support/snap-judge/it/"/>
+<link rel="alternate" hreflang="ru" href="https://appdevelopsk.com/support/snap-judge/ru/"/>
+<link rel="alternate" hreflang="ar" href="https://appdevelopsk.com/support/snap-judge/ar/"/>
+<link rel="alternate" hreflang="th" href="https://appdevelopsk.com/support/snap-judge/th/"/>
+<link rel="alternate" hreflang="id" href="https://appdevelopsk.com/support/snap-judge/id/"/>
+<link rel="alternate" hreflang="tr" href="https://appdevelopsk.com/support/snap-judge/tr/"/>
+<link rel="alternate" hreflang="nl" href="https://appdevelopsk.com/support/snap-judge/nl/"/>
+<link rel="alternate" hreflang="vi" href="https://appdevelopsk.com/support/snap-judge/vi/"/>
+<link rel="alternate" hreflang="x-default" href="https://appdevelopsk.com/support/snap-judge/"/>
 </head>
 <body>
 <nav>
@@ -196,5 +214,6 @@ const FEAT_T={en:{0:"Lightning-fast 0.5-second decision challenges",1:"Hundreds 
 const __oF=applyLang;applyLang=function(l){__oF(l);var ft=FEAT_T[l]||FEAT_T.en;var g=document.querySelector('.features-grid');if(ft&&g){g.innerHTML='';Object.keys(ft).sort(function(a,b){return a-b;}).forEach(function(k){if(ft[k]){var d=document.createElement('div');d.className='feature';d.innerHTML='<div class="feature-dot"></div><span>'+ft[k]+'</span>';g.appendChild(d);}});}};
 (function(){var l=localStorage.getItem('sk_lang')||detectLang();var ft=FEAT_T[l]||FEAT_T.en;var g=document.querySelector('.features-grid');if(ft&&g){g.innerHTML='';Object.keys(ft).sort(function(a,b){return a-b;}).forEach(function(k){if(ft[k]){var d=document.createElement('div');d.className='feature';d.innerHTML='<div class="feature-dot"></div><span>'+ft[k]+'</span>';g.appendChild(d);}});}})();
 </script>
+<script>document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.lang-option');if(o&&o.dataset.lang){var l=o.dataset.lang.replace('_','-');location.href='/support/snap-judge/'+(l==='en'?'':l+'/');}},true);</script>
 </body>
 </html>

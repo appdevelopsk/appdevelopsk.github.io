@@ -16,3 +16,5 @@ User-agent: AdsBot-Google-Mobile
 Allow: /
 
 Sitemap: https://appdevelopsk.com/sitemap.xml
+Sitemap: https://appdevelopsk.com/encyclopedia/sitemap.xml
+Sitemap: https://appdevelopsk.com/support/sitemap-i18n.xml

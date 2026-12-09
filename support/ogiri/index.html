@@ -87,6 +87,24 @@
     }, true);
   </script>
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="en" href="https://appdevelopsk.com/support/ogiri/"/>
+<link rel="alternate" hreflang="ja" href="https://appdevelopsk.com/support/ogiri/ja/"/>
+<link rel="alternate" hreflang="zh" href="https://appdevelopsk.com/support/ogiri/zh/"/>
+<link rel="alternate" hreflang="zh-TW" href="https://appdevelopsk.com/support/ogiri/zh-TW/"/>
+<link rel="alternate" hreflang="ko" href="https://appdevelopsk.com/support/ogiri/ko/"/>
+<link rel="alternate" hreflang="es" href="https://appdevelopsk.com/support/ogiri/es/"/>
+<link rel="alternate" hreflang="pt" href="https://appdevelopsk.com/support/ogiri/pt/"/>
+<link rel="alternate" hreflang="fr" href="https://appdevelopsk.com/support/ogiri/fr/"/>
+<link rel="alternate" hreflang="de" href="https://appdevelopsk.com/support/ogiri/de/"/>
+<link rel="alternate" hreflang="it" href="https://appdevelopsk.com/support/ogiri/it/"/>
+<link rel="alternate" hreflang="ru" href="https://appdevelopsk.com/support/ogiri/ru/"/>
+<link rel="alternate" hreflang="ar" href="https://appdevelopsk.com/support/ogiri/ar/"/>
+<link rel="alternate" hreflang="th" href="https://appdevelopsk.com/support/ogiri/th/"/>
+<link rel="alternate" hreflang="id" href="https://appdevelopsk.com/support/ogiri/id/"/>
+<link rel="alternate" hreflang="tr" href="https://appdevelopsk.com/support/ogiri/tr/"/>
+<link rel="alternate" hreflang="nl" href="https://appdevelopsk.com/support/ogiri/nl/"/>
+<link rel="alternate" hreflang="vi" href="https://appdevelopsk.com/support/ogiri/vi/"/>
+<link rel="alternate" hreflang="x-default" href="https://appdevelopsk.com/support/ogiri/"/>
 </head>
 <body>
 <nav>
@@ -231,5 +249,6 @@ vi:{0:"Đăng bài ẩn danh",1:"Bộ lọc danh mục",2:"Trả lời theo th�
 const __oF=applyLang;applyLang=function(l){__oF(l);var ft=FEAT_T[l]||FEAT_T.en;var g=document.querySelector('.features-grid');if(ft&&g){g.innerHTML='';Object.keys(ft).sort(function(a,b){return a-b;}).forEach(function(k){if(ft[k]){var d=document.createElement('div');d.className='feature';d.innerHTML='<div class="feature-dot"></div><span>'+ft[k]+'</span>';g.appendChild(d);}});}};
 (function(){var l=localStorage.getItem('sk_lang')||detectLang();var ft=FEAT_T[l]||FEAT_T.en;var g=document.querySelector('.features-grid');if(ft&&g){g.innerHTML='';Object.keys(ft).sort(function(a,b){return a-b;}).forEach(function(k){if(ft[k]){var d=document.createElement('div');d.className='feature';d.innerHTML='<div class="feature-dot"></div><span>'+ft[k]+'</span>';g.appendChild(d);}});}})();
 </script>
+<script>document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('.lang-option');if(o&&o.dataset.lang){var l=o.dataset.lang.replace('_','-');location.href='/support/ogiri/'+(l==='en'?'':l+'/');}},true);</script>
 </body>
 </html>
