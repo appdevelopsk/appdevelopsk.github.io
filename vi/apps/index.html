@@ -59,6 +59,16 @@
 <link rel="alternate" hreflang="vi" href="https://appdevelopsk.com/vi/apps/"/>
 <link rel="alternate" hreflang="zh" href="https://appdevelopsk.com/zh/apps/"/>
 <link rel="alternate" hreflang="zh-TW" href="https://appdevelopsk.com/zh-TW/apps/"/>
+<!-- GA4 (2026-12-10: 言語別一覧は計測タグが無かった) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5Z588FVC81"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-5Z588FVC81');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+if(/play\.google\.com/.test(h)){gtag('event','download_click',{store:'google_play',location:'catalog_locale',link_url:h});}
+else if(a.classList.contains('app')){gtag('event','app_detail_click',{app_slug:h.replace(/^\/?support\//,'').replace(/\/.*$/,''),placement:'catalog_vi'});}
+},true);
+</script>
 </head>
 <body>
 <nav><div class="nav-inner"><a href="/vi/" class="nav-logo">SK APPS</a></div></nav>
