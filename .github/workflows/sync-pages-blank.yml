@@ -75,8 +75,9 @@ jobs:
       # ジョブは全て success だったので誰も気づけなかった。
       # 鍵を Secrets に置きたくないので同期は手動 rsync のままとし、
       # **乖離したらここで落として気づけるようにする**のが役割。
-      # 復旧手順:
-      #   rsync -av privacy-policy/ pickly-vps:/var/www/html/privacy-policy/   (--delete は付けない)
+      # 復旧手順: 先に本番と main の差分・更新日を見て、どちらが新しいかを確かめる。
+      #   本番が新しい → 本番のファイルを main へ取り込む(rsync すると本番の改訂が消える。2026-12-23 に12件で実例)
+      #   main が新しい → rsync -av privacy-policy/ pickly-vps:/var/www/html/privacy-policy/   (--delete は付けない)
       - name: 配信先 appdevelopsk.com が main と一致しているか確かめる
         run: |
           set -euo pipefail
@@ -116,6 +117,6 @@ jobs:
           done
           echo "到達不能: $miss 件 / 内容が古い: $stale 件"
           if [ $((miss+stale)) -ne 0 ]; then
-            echo "::error::appdevelopsk.com の配信が main と一致していない。VPS へ rsync が必要(詳細はこのステップのコメント)"
+            echo "::error::appdevelopsk.com の配信が main と一致していない。先に差分と更新日を確認。本番が新しければ main へ取り込み、main が新しければ VPS へ rsync(詳細はこのステップのコメント)"
             exit 1
           fi
