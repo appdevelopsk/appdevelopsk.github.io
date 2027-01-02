@@ -82,6 +82,8 @@
       var href = a.getAttribute('href') || '';
       if (a.hasAttribute('data-related-app')) {
         gtag('event', 'related_app_click', { source_app: 'tappitsu-battle', target_app: a.getAttribute('data-related-app'), placement: 'support_related' });
+      } else if (href === '/play/tappitsu-battle/' && a.classList.contains('adsk-try-web')) {
+        gtag('event', 'web_try_click', { app_slug: 'tappitsu-battle', location: 'support', placement: 'hero' });
       } else if (/play\.google\.com/.test(href)) {
         gtag('event', 'download_click', { store: 'google_play', location: 'support', app_slug: 'tappitsu-battle', placement: a.getAttribute('data-position') || 'other', link_url: href });
       }
